@@ -206,8 +206,6 @@
         { n: '15', t: 'Aplicación RIDERS', img: 'img/app/app-2.jpg', fit: 2, d: 'Conecta nodos, comercios responsables y repartidores: mapa de la red, lugares libres en vivo, qué ofrece cada punto, avisos de la comunidad y preguntas firmadas. No es una app de reparto.', dl: [['Funciones', 'Mapa · anclajes libres · cerca tuyo · preguntas · comunidad'], ['Datos', 'Prototipo con datos demostrativos']] }
       ] }
     ];
-    // posición de cada pieza en la vista aérea (% del ancho y alto); null = no se ve en esta vista; undefined = no está en el espacio verde
-    var WHERE = { '01': [11, 50], '02': [18, 48], '04': [25, 21], '05': [16, 16], '07': [53, 29], '09': [36, 7], '13': [31, 5], '03': null, '06': null, '08': null, '10': null, '11': null };
     // fichas técnicas de cada pieza (número de página del juego de fichas)
     var FICH = { '01': [1, 2, 3], '02': [], '03': [4, 5], '04': [6], '05': [11, 12], '06': [7, 8], '07': [9], '08': [10], '10': [13], '11': [14], '12': [15], '14': [16] };
     var FN = ['', '01 Módulo de bancos', '02 Banco con respaldo', '03 Banco con guardado', '04 Apoyo', '05 Apoyo con guardado', '06 Gradas', '07A Bebedero directo', '07B Bebedero de botellas', '08 Herramientero', '09 Cesto de basura', '10A Bicicletero con anclaje', '10B Sistema de anclaje', '11 Luminaria', '12 Paneles solares', '13 Módulo mínimo', '14 Grip de alertas'];
@@ -227,8 +225,7 @@
       var it = all.filter(function (x) { return x.n === n; })[0];
       $$('button', subsBox).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.n === n); });
       var media = it.svg ? SV[it.svg] : it.imgs ? '<div class="duo">' + it.imgs.map(function (src, i) { return '<img src="' + src + '" alt="' + it.t + (i ? ' en recta' : ' a 90°') + '">'; }).join('') + '</div>' : '<img src="' + it.img + '" alt="' + it.t + '"' + (it.fit === 1 ? ' style="object-fit:contain;padding:4%;background:#fff"' : it.fit === 2 ? ' style="object-fit:contain;padding:4%;background:#E9E9F7"' : it.fit === 3 ? ' style="object-fit:contain;background:#2b2d36"' : it.pos ? ' style="object-position:' + it.pos + '"' : '') + '>';
-      var wpos = WHERE[it.n], where = '<div class="where' + (wpos ? '' : ' none') + '"><img src="img/aerea-mapa.jpg" alt="Vista aérea del espacio verde">' + (wpos ? '<span class="mk" style="left:' + wpos[0] + '%;top:' + wpos[1] + '%"></span><span class="cap">Dónde está en el espacio verde</span>' : '<span class="cap">' + (wpos === null ? 'No se ve en esta vista' : 'Fuera del espacio verde') + '</span>') + '</div>';
-      box.innerHTML = '<div class="im">' + media + '</div><div class="tx"><span class="small" style="display:flex;gap:8px;align-items:center"><i style="width:12px;height:12px;background:' + it.c + ';display:inline-block"></i>' + it.s + '</span><span class="num">' + it.n + '</span><h3>' + it.t + '</h3><p style="margin:0">' + it.d + '</p><dl>' + it.dl.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>' + fich(it.n) + where + '</div>';
+      box.innerHTML = '<div class="im">' + media + '</div><div class="tx"><span class="small" style="display:flex;gap:8px;align-items:center"><i style="width:12px;height:12px;background:' + it.c + ';display:inline-block"></i>' + it.s + '</span><span class="num">' + it.n + '</span><h3>' + it.t + '</h3><p style="margin:0">' + it.d + '</p><dl>' + it.dl.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '</dl>' + fich(it.n) + '</div>';
     }
     subsBox.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) show(b.dataset.n); });
     show('01');
